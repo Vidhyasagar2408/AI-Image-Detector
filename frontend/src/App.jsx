@@ -96,12 +96,11 @@ function App() {
 
                 {/* Header */}
                 <div className="text-center mb-16 animate-in fade-in slide-in-from-bottom-4 duration-700">
-                    <h1 className="text-5xl md:text-6xl font-bold mb-6 text-transparent bg-clip-text bg-gradient-to-r from-white via-slate-200 to-slate-400">
-                        Truth in the Age of AI
+                    <h1 className="text-5xl md:text-6xl font-bold mb-6 text-white tracking-tight">
+                        DeepSafe
                     </h1>
-                    <p className="text-slate-400 text-lg max-w-2xl mx-auto leading-relaxed">
-                        Advanced forensic analysis for digital media. Detect manipulation using
-                        <strong> ResNext+LSTM</strong> (Video) and <strong>Zero-Shot CLIP</strong> (Image).
+                    <p className="text-slate-400 text-lg max-w-3xl mx-auto leading-relaxed">
+                        A dedicated platform for <strong>Deepfake Detection</strong>. We analyze digital media to distinguish between authentic content and AI-generated manipulations, providing forensic explainability for both videos and images.
                     </p>
                 </div>
 
