@@ -27,20 +27,20 @@
 graph TD
     subgraph Video Analysis
     V[Video Input] --> F[Frame Extraction]
-    F --> D[Face Detection (Haar Cascade)]
+    F --> D["Face Detection (Haar Cascade)"]
     D --> R[ResNext50 Feature Extractor]
     R --> L[LSTM Temporal Analysis]
-    L --> VV[Video Verdict (Real/Fake)]
+    L --> VV["Video Verdict (Real/Fake)"]
     end
 
     subgraph Image Analysis
     I[Image Input] --> C[CLIP Encoder]
     C --> P{Zero-Shot Comparison}
-    P --> |Compare| PR[Prompts: Real]
-    P --> |Compare| PF[Prompts: Fake]
+    P --> |Compare| PR["Prompts: Real"]
+    P --> |Compare| PF["Prompts: Fake"]
     PR --> S[Max Similarity Score]
     PF --> S
-    S --> IV[Image Verdict (Real/Fake)]
+    S --> IV["Image Verdict (Real/Fake)"]
     end
 
     style V fill:#0ea5e9,color:#fff
