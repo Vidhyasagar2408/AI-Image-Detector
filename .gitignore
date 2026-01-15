@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+venv/
+.env
+
+# Models (Large Files)
+*.pt
+*.pth
+backend/models/*.pt
+
+# Node
+node_modules/
+dist/
+.DS_Store
+
+# Logs
+*.log
