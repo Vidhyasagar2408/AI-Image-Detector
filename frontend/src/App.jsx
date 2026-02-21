@@ -26,7 +26,8 @@ const detect = async (file, type) => {
 };
 
 function App() {
-    const [activeTab, setActiveTab] = useState('video'); // 'video' | 'image'
+    const [activeTab] = useState('image');
+ // 'video' | 'image'
     const [file, setFile] = useState(null);
     const [preview, setPreview] = useState(null);
     const [loading, setLoading] = useState(false);
@@ -81,10 +82,6 @@ function App() {
                     </div>
                     <div className="flex items-center gap-6 text-xs font-medium uppercase tracking-wider text-slate-400">
                         <div className="flex items-center gap-2">
-                            <span className={`w-2 h-2 rounded-full shadow-[0_0_8px] ${status?.video_model_loaded ? 'bg-emerald-400 shadow-emerald-400/50' : 'bg-rose-500 shadow-rose-500/50'}`}></span>
-                            Video Engine
-                        </div>
-                        <div className="flex items-center gap-2">
                             <span className={`w-2 h-2 rounded-full shadow-[0_0_8px] ${status?.image_model_loaded ? 'bg-emerald-400 shadow-emerald-400/50' : 'bg-rose-500 shadow-rose-500/50'}`}></span>
                             Image Engine (Zero-Shot)
                         </div>
@@ -109,17 +106,7 @@ function App() {
 
                     {/* Tabs */}
                     <div className="flex border-b border-white/5 bg-slate-900/50">
-                        <button
-                            onClick={() => { setActiveTab('video'); setFile(null); setPreview(null); setResult(null); }}
-                            className={`flex-1 py-5 text-sm font-bold uppercase tracking-widest transition-all ${activeTab === 'video'
-                                ? 'text-cyan-400 border-b-2 border-cyan-400 bg-cyan-500/5'
-                                : 'text-slate-500 hover:text-slate-300 hover:bg-white/5'
-                                }`}
-                        >
-                            <div className="flex items-center justify-center gap-3">
-                                <Video size={18} /> Video Analysis
-                            </div>
-                        </button>
+                        
                         <button
                             onClick={() => { setActiveTab('image'); setFile(null); setPreview(null); setResult(null); }}
                             className={`flex-1 py-5 text-sm font-bold uppercase tracking-widest transition-all ${activeTab === 'image'
@@ -158,19 +145,16 @@ function App() {
 
                                 <input
                                     type="file"
-                                    accept={activeTab === 'video' ? "video/*" : "image/*"}
+                                    accept="image/*"
                                     onChange={handleFile}
                                     className="absolute inset-0 w-full h-full opacity-0 cursor-pointer z-10"
                                     disabled={loading}
                                 />
 
                                 {preview ? (
-                                    activeTab === 'image' ? (
-                                        <img src={preview} className="w-full h-full object-contain" />
-                                    ) : (
-                                        <video src={preview} className="w-full h-full object-contain" controls autoPlay loop muted />
-                                    )
-                                ) : (
+    <img src={preview} className="w-full h-full object-contain" />
+) : (
+
                                     <div className="text-center p-8">
                                         <div className="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-6 shadow-xl">
                                             <Upload size={32} className="text-slate-400" />

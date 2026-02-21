@@ -4,7 +4,6 @@ import shutil
 import os
 import torch
 import glob
-from .model import Model as VideoModel, extract_frames, predict_batch as predict_video
 from .image_model import ImageModel
 
 app = FastAPI(title="DeepSafe Combined API")
